@@ -1,0 +1,16 @@
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Keep your existing rewrite into /public
+RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Enforce HSTS (1 year, include subdomains, allow preload)
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+</IfModule>
